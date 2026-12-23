@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: food-center
+  namespace: food-center
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: food-center
+  template:
+    metadata:
+      labels:
+        app: food-center
+    spec:
+      containers:
+        - name: food-center
+          image: sandhya811/food-center-application:latest
+          ports:
+            - containerPort: 3000
+          imagePullPolicy: Always
