@@ -1,71 +1,154 @@
-# Getting Started with Create React App
+# Food Center Application – DevSecOps Automation
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Project Overview
 
-## Available Scripts
+This project demonstrates the implementation of a DevSecOps CI/CD pipeline for a Food Center web application using AWS, Jenkins, Docker, SonarQube, OWASP Dependency-Check, Trivy, and Kubernetes (K3s).
 
-In the project directory, you can run:
+The objective is to automate application building, security scanning, containerization, and deployment.
 
-### `npm start`
+## Technologies Used
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Category | Tools |
+|---|---|
+| Cloud | AWS EC2 |
+| CI/CD | Jenkins |
+| Version Control | Git, GitHub |
+| Code Quality | SonarQube |
+| Dependency Security | OWASP Dependency-Check |
+| Containerization | Docker |
+| Image Security | Trivy |
+| Container Orchestration | Kubernetes (K3s) |
+| Application | React.js, Node.js |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project Architecture
 
-### `npm test`
+1. Developer pushes application code to GitHub.
+2. Jenkins fetches the latest source code.
+3. SonarQube performs code quality analysis.
+4. Node.js installs application dependencies.
+5. OWASP Dependency-Check scans project dependencies.
+6. Docker builds the application image.
+7. Trivy scans the filesystem and Docker image.
+8. Docker image is pushed to Docker Hub.
+9. Application is deployed using Kubernetes (K3s).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+**Note:** Kubernetes deployment is currently configured separately from the Jenkins pipeline. Full automated Kubernetes deployment through Jenkins is a planned improvement.
 
-### `npm run build`
+## DevSecOps Pipeline
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The Jenkins pipeline includes:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Workspace cleanup
+- GitHub source code checkout
+- SonarQube analysis
+- NPM dependency installation
+- OWASP Dependency-Check
+- Docker image building
+- Trivy filesystem scanning
+- Trivy Docker image scanning
+- Docker Hub image publishing
+- Application deployment
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Kubernetes Deployment
 
-### `npm run eject`
+The application is deployed on a single-node K3s cluster.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Kubernetes configuration files:**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```text
+kubernetes/
+├── namespace.yaml
+├── deployment.yaml
+└── service.yaml
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Deployment Details
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Namespace: `food-center`
+- Deployment: `food-center`
+- Replicas: 1
+- Container Port: 3000
+- Service Type: NodePort
+- NodePort: 30080
 
-## Learn More
+### Kubernetes Commands
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Check cluster nodes:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+kubectl get nodes
+```
 
-### Code Splitting
+Check application pods:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+kubectl get pods -n food-center
+```
 
-### Analyzing the Bundle Size
+Check services:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+kubectl get svc -n food-center
+```
 
-### Making a Progressive Web App
+Check deployment:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+kubectl get deployments -n food-center
+```
 
-### Advanced Configuration
+## Application Access
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The application is exposed through Kubernetes NodePort.
 
-### Deployment
+```text
+http://13.232.22.205/:30080
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Make sure the AWS Security Group allows inbound TCP traffic on port `30080`.
 
-### `npm run build` fails to minify
+## Repository Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-# Zomato-Clone
+```text
+food-center-application/
+│
+├── public/
+├── src/
+├── kubernetes/
+│   ├── namespace.yaml
+│   ├── deployment.yaml
+│   └── service.yaml
+│
+├── Dockerfile
+├── Jenkinsfile
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+## Future Enhancements
+
+- Integrate Kubernetes deployment into Jenkins CI/CD.
+- Implement Prometheus monitoring.
+- Configure Grafana dashboards.
+- Add automated application health checks.
+- Improve container security and resource optimization.
+
+## Learning Outcomes
+
+Through this project, I gained practical experience with:
+
+- AWS cloud infrastructure.
+- CI/CD pipeline automation.
+- DevSecOps security integration.
+- Docker containerization.
+- Kubernetes application deployment.
+- Linux and server administration.
+
+---
+
+**Project Type:** Student DevSecOps Project
+
+**Author:** Project Developer
+
+**GitHub Repository:** [Food Center Application](https://github.com/sandhyaj11/food-center-application)
