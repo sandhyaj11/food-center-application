@@ -102,7 +102,7 @@ kubectl get deployments -n food-center
 The application is exposed through Kubernetes NodePort.
 
 ```text
-http://13.232.22.205/:30080
+http://13.232.22.205:3000/
 ```
 
 Make sure the AWS Security Group allows inbound TCP traffic on port `30080`.
